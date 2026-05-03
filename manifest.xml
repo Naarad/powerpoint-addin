@@ -32,7 +32,7 @@
   <SupportUrl DefaultValue="https://thoughtrons.in/"/>
 
   <AppDomains>
-    <AppDomain>https://thoughtrons.github.io</AppDomain>
+    <AppDomain>https://naarad.github.io/powerpoint-addin/</AppDomain>
     <AppDomain>https://thoughtrons.in</AppDomain>
   </AppDomains>
 
