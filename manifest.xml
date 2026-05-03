@@ -10,7 +10,7 @@
   ============================================================
   BEFORE FIRST DEPLOYMENT — REPLACE THE BASE URL
   ============================================================
-  Find:    https://thoughtrons.github.io/powerpoint-addin
+  Find:    https://naarad.github.io/powerpoint-addin/
   Replace: <your hosting URL — must be HTTPS, no trailing slash>
   ============================================================
 -->
@@ -27,8 +27,8 @@
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="Thoughtrons"/>
   <Description DefaultValue="Brand-compliant slide library, classification banners, and quick-insert toolbox for Thoughtrons PowerPoint decks. 32 layouts."/>
-  <IconUrl DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/tab-32.png"/>
-  <HighResolutionIconUrl DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/tab-80.png"/>
+  <IconUrl DefaultValue="https://naarad.github.io/powerpoint-addin//assets/icons/tab-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://naarad.github.io/powerpoint-addin//assets/icons/tab-80.png"/>
   <SupportUrl DefaultValue="https://thoughtrons.in/"/>
 
   <AppDomains>
@@ -41,7 +41,7 @@
   </Hosts>
 
   <DefaultSettings>
-    <SourceLocation DefaultValue="https://thoughtrons.github.io/powerpoint-addin/src/taskpane.html"/>
+    <SourceLocation DefaultValue="https://naarad.github.io/powerpoint-addin//src/taskpane.html"/>
   </DefaultSettings>
 
   <Permissions>ReadWriteDocument</Permissions>
@@ -227,20 +227,20 @@
 
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon.Slide.16"     DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/slide-16.png"/>
-        <bt:Image id="Icon.Slide.32"     DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/slide-32.png"/>
-        <bt:Image id="Icon.Slide.80"     DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/slide-80.png"/>
-        <bt:Image id="Icon.Classify.16"  DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/classify-16.png"/>
-        <bt:Image id="Icon.Classify.32"  DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/classify-32.png"/>
-        <bt:Image id="Icon.Classify.80"  DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/classify-80.png"/>
-        <bt:Image id="Icon.Guide.16"     DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/guide-16.png"/>
-        <bt:Image id="Icon.Guide.32"     DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/guide-32.png"/>
-        <bt:Image id="Icon.Guide.80"     DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/guide-80.png"/>
+        <bt:Image id="Icon.Slide.16"     DefaultValue="https://naarad.github.io/powerpoint-addin//assets/icons/slide-16.png"/>
+        <bt:Image id="Icon.Slide.32"     DefaultValue="https://naarad.github.io/powerpoint-addin//assets/icons/slide-32.png"/>
+        <bt:Image id="Icon.Slide.80"     DefaultValue="https://naarad.github.io/powerpoint-addin//assets/icons/slide-80.png"/>
+        <bt:Image id="Icon.Classify.16"  DefaultValue="https://naarad.github.io/powerpoint-addin//assets/icons/classify-16.png"/>
+        <bt:Image id="Icon.Classify.32"  DefaultValue="https://naarad.github.io/powerpoint-addin//assets/icons/classify-32.png"/>
+        <bt:Image id="Icon.Classify.80"  DefaultValue="https://naarad.github.io/powerpoint-addin//assets/icons/classify-80.png"/>
+        <bt:Image id="Icon.Guide.16"     DefaultValue="https://naarad.github.io/powerpoint-addin//assets/icons/guide-16.png"/>
+        <bt:Image id="Icon.Guide.32"     DefaultValue="https://naarad.github.io/powerpoint-addin//assets/icons/guide-32.png"/>
+        <bt:Image id="Icon.Guide.80"     DefaultValue="https://naarad.github.io/powerpoint-addin//assets/icons/guide-80.png"/>
       </bt:Images>
 
       <bt:Urls>
-        <bt:Url id="Commands.Url"            DefaultValue="https://thoughtrons.github.io/powerpoint-addin/src/commands.html"/>
-        <bt:Url id="Taskpane.Url"            DefaultValue="https://thoughtrons.github.io/powerpoint-addin/src/taskpane.html"/>
+        <bt:Url id="Commands.Url"            DefaultValue="https://naarad.github.io/powerpoint-addin//src/commands.html"/>
+        <bt:Url id="Taskpane.Url"            DefaultValue="https://naarad.github.io/powerpoint-addin//src/taskpane.html"/>
         <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://thoughtrons.in/"/>
       </bt:Urls>
 
