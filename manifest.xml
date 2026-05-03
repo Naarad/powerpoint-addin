@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Thoughtrons PowerPoint Add-in — V1.5
+  Adds a "Thoughtrons" ribbon tab with:
+    - Slide Library (taskpane) — 32 brand layouts in a visual picker
+    - Quick Insert — the 5 most-used slides as one-click ribbon buttons
+    - Classification — banners menu
+    - Brand Guide — opens the design system reference
+
+  ============================================================
+  BEFORE FIRST DEPLOYMENT — REPLACE THE BASE URL
+  ============================================================
+  Find:    https://thoughtrons.github.io/powerpoint-addin
+  Replace: <your hosting URL — must be HTTPS, no trailing slash>
+  ============================================================
+-->
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+
+  <Id>06290ba4-a9c1-4974-97d0-5fe50921822f</Id>
+  <Version>1.5.0.0</Version>
+  <ProviderName>Thoughtrons</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Thoughtrons"/>
+  <Description DefaultValue="Brand-compliant slide library, classification banners, and quick-insert toolbox for Thoughtrons PowerPoint decks. 32 layouts."/>
+  <IconUrl DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/tab-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/tab-80.png"/>
+  <SupportUrl DefaultValue="https://thoughtrons.in/"/>
+
+  <AppDomains>
+    <AppDomain>https://thoughtrons.github.io</AppDomain>
+    <AppDomain>https://thoughtrons.in</AppDomain>
+  </AppDomains>
+
+  <Hosts>
+    <Host Name="Presentation"/>
+  </Hosts>
+
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://thoughtrons.github.io/powerpoint-addin/src/taskpane.html"/>
+  </DefaultSettings>
+
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Presentation">
+        <DesktopFormFactor>
+
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl"/>
+          </GetStarted>
+
+          <FunctionFile resid="Commands.Url"/>
+
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="ThoughtronsTab">
+
+              <!-- ============ GROUP 1: LIBRARY ============ -->
+              <Group id="GroupLibrary">
+                <Label resid="GroupLibrary.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.Slide.16"/>
+                  <bt:Image size="32" resid="Icon.Slide.32"/>
+                  <bt:Image size="80" resid="Icon.Slide.80"/>
+                </Icon>
+
+                <!-- Big button — opens the full slide library taskpane -->
+                <Control xsi:type="Button" id="BtnLibrary">
+                  <Label resid="Btn.Library.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.Library.Label"/>
+                    <Description resid="Btn.Library.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Slide.16"/>
+                    <bt:Image size="32" resid="Icon.Slide.32"/>
+                    <bt:Image size="80" resid="Icon.Slide.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>ThoughtronsLibrary</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+
+              <!-- ============ GROUP 2: QUICK INSERT (5 most-used) ============ -->
+              <Group id="GroupQuick">
+                <Label resid="GroupQuick.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.Slide.16"/>
+                  <bt:Image size="32" resid="Icon.Slide.32"/>
+                  <bt:Image size="80" resid="Icon.Slide.80"/>
+                </Icon>
+
+                <Control xsi:type="Button" id="BtnCover">
+                  <Label resid="Btn.Cover.Label"/>
+                  <Supertip><Title resid="Btn.Cover.Label"/><Description resid="Btn.Cover.Tip"/></Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Slide.16"/>
+                    <bt:Image size="32" resid="Icon.Slide.32"/>
+                    <bt:Image size="80" resid="Icon.Slide.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>insertCover</FunctionName></Action>
+                </Control>
+
+                <Control xsi:type="Button" id="BtnSection">
+                  <Label resid="Btn.Section.Label"/>
+                  <Supertip><Title resid="Btn.Section.Label"/><Description resid="Btn.Section.Tip"/></Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Slide.16"/>
+                    <bt:Image size="32" resid="Icon.Slide.32"/>
+                    <bt:Image size="80" resid="Icon.Slide.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>insertSectionDivider</FunctionName></Action>
+                </Control>
+
+                <Control xsi:type="Button" id="BtnTwoCol">
+                  <Label resid="Btn.TwoCol.Label"/>
+                  <Supertip><Title resid="Btn.TwoCol.Label"/><Description resid="Btn.TwoCol.Tip"/></Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Slide.16"/>
+                    <bt:Image size="32" resid="Icon.Slide.32"/>
+                    <bt:Image size="80" resid="Icon.Slide.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>insertTwoColumn</FunctionName></Action>
+                </Control>
+
+                <Control xsi:type="Button" id="BtnStats">
+                  <Label resid="Btn.Stats.Label"/>
+                  <Supertip><Title resid="Btn.Stats.Label"/><Description resid="Btn.Stats.Tip"/></Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Slide.16"/>
+                    <bt:Image size="32" resid="Icon.Slide.32"/>
+                    <bt:Image size="80" resid="Icon.Slide.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>insertStatsGrid</FunctionName></Action>
+                </Control>
+
+                <Control xsi:type="Button" id="BtnClosing">
+                  <Label resid="Btn.Closing.Label"/>
+                  <Supertip><Title resid="Btn.Closing.Label"/><Description resid="Btn.Closing.Tip"/></Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Slide.16"/>
+                    <bt:Image size="32" resid="Icon.Slide.32"/>
+                    <bt:Image size="80" resid="Icon.Slide.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>insertClosing</FunctionName></Action>
+                </Control>
+              </Group>
+
+              <!-- ============ GROUP 3: CLASSIFICATION ============ -->
+              <Group id="GroupClassify">
+                <Label resid="GroupClassify.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.Classify.16"/>
+                  <bt:Image size="32" resid="Icon.Classify.32"/>
+                  <bt:Image size="80" resid="Icon.Classify.80"/>
+                </Icon>
+
+                <Control xsi:type="Menu" id="MenuClassify">
+                  <Label resid="Menu.Classify.Label"/>
+                  <Supertip><Title resid="Menu.Classify.Label"/><Description resid="Menu.Classify.Tip"/></Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Classify.16"/>
+                    <bt:Image size="32" resid="Icon.Classify.32"/>
+                    <bt:Image size="80" resid="Icon.Classify.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="MenuClassUnclass">
+                      <Label resid="Class.Unclass.Label"/>
+                      <Supertip><Title resid="Class.Unclass.Label"/><Description resid="Class.Unclass.Tip"/></Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Icon.Classify.16"/>
+                        <bt:Image size="32" resid="Icon.Classify.32"/>
+                        <bt:Image size="80" resid="Icon.Classify.80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>insertClassifyUnclassified</FunctionName></Action>
+                    </Item>
+                    <Item id="MenuClassInternal">
+                      <Label resid="Class.Internal.Label"/>
+                      <Supertip><Title resid="Class.Internal.Label"/><Description resid="Class.Internal.Tip"/></Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Icon.Classify.16"/>
+                        <bt:Image size="32" resid="Icon.Classify.32"/>
+                        <bt:Image size="80" resid="Icon.Classify.80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>insertClassifyInternal</FunctionName></Action>
+                    </Item>
+                    <Item id="MenuClassRestricted">
+                      <Label resid="Class.Restricted.Label"/>
+                      <Supertip><Title resid="Class.Restricted.Label"/><Description resid="Class.Restricted.Tip"/></Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Icon.Classify.16"/>
+                        <bt:Image size="32" resid="Icon.Classify.32"/>
+                        <bt:Image size="80" resid="Icon.Classify.80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>insertClassifyRestricted</FunctionName></Action>
+                    </Item>
+                    <Item id="MenuClassConfidential">
+                      <Label resid="Class.Confid.Label"/>
+                      <Supertip><Title resid="Class.Confid.Label"/><Description resid="Class.Confid.Tip"/></Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Icon.Classify.16"/>
+                        <bt:Image size="32" resid="Icon.Classify.32"/>
+                        <bt:Image size="80" resid="Icon.Classify.80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>insertClassifyConfidential</FunctionName></Action>
+                    </Item>
+                  </Items>
+                </Control>
+              </Group>
+
+              <Label resid="ThoughtronsTab.Label"/>
+            </CustomTab>
+          </ExtensionPoint>
+
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.Slide.16"     DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/slide-16.png"/>
+        <bt:Image id="Icon.Slide.32"     DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/slide-32.png"/>
+        <bt:Image id="Icon.Slide.80"     DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/slide-80.png"/>
+        <bt:Image id="Icon.Classify.16"  DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/classify-16.png"/>
+        <bt:Image id="Icon.Classify.32"  DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/classify-32.png"/>
+        <bt:Image id="Icon.Classify.80"  DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/classify-80.png"/>
+        <bt:Image id="Icon.Guide.16"     DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/guide-16.png"/>
+        <bt:Image id="Icon.Guide.32"     DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/guide-32.png"/>
+        <bt:Image id="Icon.Guide.80"     DefaultValue="https://thoughtrons.github.io/powerpoint-addin/assets/icons/guide-80.png"/>
+      </bt:Images>
+
+      <bt:Urls>
+        <bt:Url id="Commands.Url"            DefaultValue="https://thoughtrons.github.io/powerpoint-addin/src/commands.html"/>
+        <bt:Url id="Taskpane.Url"            DefaultValue="https://thoughtrons.github.io/powerpoint-addin/src/taskpane.html"/>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://thoughtrons.in/"/>
+      </bt:Urls>
+
+      <bt:ShortStrings>
+        <bt:String id="ThoughtronsTab.Label"   DefaultValue="Thoughtrons"/>
+        <bt:String id="GetStarted.Title"       DefaultValue="Welcome to the Thoughtrons toolbox"/>
+        <bt:String id="GroupLibrary.Label"     DefaultValue="Slide Library"/>
+        <bt:String id="GroupQuick.Label"       DefaultValue="Quick Insert"/>
+        <bt:String id="GroupClassify.Label"    DefaultValue="Classification"/>
+        <bt:String id="Btn.Library.Label"      DefaultValue="Slide Library"/>
+        <bt:String id="Btn.Cover.Label"        DefaultValue="Cover"/>
+        <bt:String id="Btn.Section.Label"      DefaultValue="Section"/>
+        <bt:String id="Btn.TwoCol.Label"       DefaultValue="Two Column"/>
+        <bt:String id="Btn.Stats.Label"        DefaultValue="Stats Grid"/>
+        <bt:String id="Btn.Closing.Label"      DefaultValue="Closing"/>
+        <bt:String id="Menu.Classify.Label"    DefaultValue="Mark slide"/>
+        <bt:String id="Class.Unclass.Label"    DefaultValue="UNCLASSIFIED"/>
+        <bt:String id="Class.Internal.Label"   DefaultValue="INTERNAL"/>
+        <bt:String id="Class.Restricted.Label" DefaultValue="RESTRICTED"/>
+        <bt:String id="Class.Confid.Label"     DefaultValue="CONFIDENTIAL"/>
+      </bt:ShortStrings>
+
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="The Thoughtrons tab gives you 32 brand-compliant slide layouts plus classification banners. Open the Slide Library to browse all of them, or use Quick Insert for the 5 most-used."/>
+        <bt:String id="Btn.Library.Tip"        DefaultValue="Open the full slide library — 32 layouts, organised by category, with thumbnails. Click a thumbnail to insert that slide."/>
+        <bt:String id="Btn.Cover.Tip"          DefaultValue="Insert a Thoughtrons cover slide."/>
+        <bt:String id="Btn.Section.Tip"        DefaultValue="Insert a section divider."/>
+        <bt:String id="Btn.TwoCol.Tip"         DefaultValue="Insert a text-left, visual-right layout."/>
+        <bt:String id="Btn.Stats.Tip"          DefaultValue="Insert a 2x2 grid of big-number stats."/>
+        <bt:String id="Btn.Closing.Tip"        DefaultValue="Insert a closing / thank-you slide."/>
+        <bt:String id="Menu.Classify.Tip"      DefaultValue="Mark the current deck with a classification banner."/>
+        <bt:String id="Class.Unclass.Tip"      DefaultValue="Insert UNCLASSIFIED banners (green)."/>
+        <bt:String id="Class.Internal.Tip"     DefaultValue="Insert INTERNAL banners (orange)."/>
+        <bt:String id="Class.Restricted.Tip"   DefaultValue="Insert RESTRICTED banners (red)."/>
+        <bt:String id="Class.Confid.Tip"       DefaultValue="Insert CONFIDENTIAL banners (red)."/>
+      </bt:LongStrings>
+    </Resources>
+
+  </VersionOverrides>
+</OfficeApp>

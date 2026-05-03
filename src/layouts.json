@@ -1,0 +1,182 @@
+[
+  {
+    "category": "Open",
+    "name": "Cover",
+    "key": "cover"
+  },
+  {
+    "category": "Open",
+    "name": "Cover with hero",
+    "key": "cover_hero"
+  },
+  {
+    "category": "Open",
+    "name": "Agenda",
+    "key": "agenda"
+  },
+  {
+    "category": "Open",
+    "name": "Section divider",
+    "key": "section_divider"
+  },
+  {
+    "category": "Open",
+    "name": "Sub-section",
+    "key": "subsection"
+  },
+  {
+    "category": "Tell",
+    "name": "Big statement",
+    "key": "big_statement"
+  },
+  {
+    "category": "Tell",
+    "name": "Two column (text + visual)",
+    "key": "two_column"
+  },
+  {
+    "category": "Tell",
+    "name": "Three pillars",
+    "key": "three_pillars"
+  },
+  {
+    "category": "Tell",
+    "name": "2x2 quadrant",
+    "key": "quad_2x2"
+  },
+  {
+    "category": "Tell",
+    "name": "Image-led hero",
+    "key": "image_hero"
+  },
+  {
+    "category": "Tell",
+    "name": "Quote",
+    "key": "quote"
+  },
+  {
+    "category": "Show",
+    "name": "Stats grid (4 KPIs)",
+    "key": "stats_grid"
+  },
+  {
+    "category": "Show",
+    "name": "Single big number",
+    "key": "single_big_number"
+  },
+  {
+    "category": "Show",
+    "name": "Comparison (X vs Y)",
+    "key": "comparison"
+  },
+  {
+    "category": "Show",
+    "name": "Before / after",
+    "key": "before_after"
+  },
+  {
+    "category": "Show",
+    "name": "Spec sheet",
+    "key": "spec_sheet"
+  },
+  {
+    "category": "Show",
+    "name": "Customer logos",
+    "key": "customer_logos"
+  },
+  {
+    "category": "Plan",
+    "name": "Roadmap (quarters)",
+    "key": "roadmap"
+  },
+  {
+    "category": "Plan",
+    "name": "Process — five steps",
+    "key": "process_5"
+  },
+  {
+    "category": "Plan",
+    "name": "Phase gates",
+    "key": "phase_gates"
+  },
+  {
+    "category": "Plan",
+    "name": "Maturity model",
+    "key": "maturity_model"
+  },
+  {
+    "category": "Plan",
+    "name": "System architecture",
+    "key": "system_arch"
+  },
+  {
+    "category": "People",
+    "name": "Team grid (5)",
+    "key": "team_5"
+  },
+  {
+    "category": "People",
+    "name": "Single bio",
+    "key": "single_bio"
+  },
+  {
+    "category": "People",
+    "name": "Stakeholder map",
+    "key": "stakeholder_map"
+  },
+  {
+    "category": "Manage",
+    "name": "Project status (RAG)",
+    "key": "project_status"
+  },
+  {
+    "category": "Manage",
+    "name": "Risks & mitigations",
+    "key": "risks"
+  },
+  {
+    "category": "Manage",
+    "name": "Action items",
+    "key": "action_items"
+  },
+  {
+    "category": "Close",
+    "name": "Q & A",
+    "key": "qna"
+  },
+  {
+    "category": "Close",
+    "name": "Next steps",
+    "key": "next_steps"
+  },
+  {
+    "category": "Close",
+    "name": "Contact",
+    "key": "contact"
+  },
+  {
+    "category": "Close",
+    "name": "Thank you",
+    "key": "closing"
+  },
+  {
+    "category": "Classification",
+    "name": "UNCLASSIFIED banner",
+    "key": "classify_unclassified"
+  },
+  {
+    "category": "Classification",
+    "name": "INTERNAL banner",
+    "key": "classify_internal"
+  },
+  {
+    "category": "Classification",
+    "name": "RESTRICTED banner",
+    "key": "classify_restricted"
+  },
+  {
+    "category": "Classification",
+    "name": "CONFIDENTIAL banner",
+    "key": "classify_confidential"
+  }
+]

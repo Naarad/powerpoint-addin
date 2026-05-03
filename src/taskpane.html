@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Thoughtrons Slide Library</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <!-- Slide payloads (base64 .pptx fragments). Same file the ribbon commands use. -->
+  <script src="./slides.js" type="text/javascript"></script>
+
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --surface: #161616;
+      --surface2: #1F1F1F;
+      --border: #2A2A2A;
+      --border-hi: #3D3D3D;
+      --accent: #ED8B1F;
+      --text: #FFFFFF;
+      --text2: #A8A8A8;
+      --text3: #6B6B6B;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .eyebrow {
+      font-family: Consolas, "JetBrains Mono", monospace;
+      font-size: 10px; color: var(--text2);
+      text-transform: uppercase; font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .eyebrow::before {
+      content: ""; display: inline-block;
+      width: 14px; height: 4px; background: var(--accent);
+      vertical-align: middle; margin-right: 8px;
+    }
+    h1 {
+      font-size: 18px; font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .search {
+      width: 100%; padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit; font-size: 12px;
+    }
+    .search::placeholder { color: var(--text3); }
+    .search:focus { outline: none; border-color: var(--accent); }
+
+    /* ---------- TABS ---------- */
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky; top: 84px; z-index: 9;
+    }
+    .tab {
+      font-family: Consolas, monospace;
+      font-size: 10px;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text2);
+      cursor: pointer;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+    .tab:hover:not(.active) {
+      color: var(--text);
+      border-color: var(--border-hi);
+    }
+
+    /* ---------- LIBRARY GRID ---------- */
+    .library {
+      padding: 14px;
+    }
+    .category {
+      margin-bottom: 18px;
+    }
+    .cat-title {
+      font-family: Consolas, monospace;
+      font-size: 10px; color: var(--accent);
+      text-transform: uppercase; font-weight: bold;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.1s ease;
+      overflow: hidden;
+      position: relative;
+    }
+    .tile:hover {
+      border-color: var(--accent);
+    }
+    .tile.busy { opacity: 0.5; cursor: wait; }
+    .tile-thumb {
+      width: 100%; aspect-ratio: 16/9;
+      display: block;
+      background: #000;
+    }
+    .tile-name {
+      padding: 6px 8px;
+      font-size: 11px;
+      color: var(--text);
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .tile-name .insert-hint {
+      font-family: Consolas, monospace;
+      font-size: 9px; color: var(--text3);
+    }
+    .tile:hover .insert-hint { color: var(--accent); }
+
+    /* ---------- STATUS / EMPTY ---------- */
+    .status {
+      padding: 16px 14px;
+      font-size: 12px; color: var(--text2);
+      border-top: 1px solid var(--border);
+      position: sticky; bottom: 0;
+      background: var(--bg);
+    }
+    .status.ok { color: var(--accent); }
+    .status.err { color: #EF4444; }
+    .empty {
+      padding: 32px 14px;
+      text-align: center;
+      color: var(--text3);
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11px; color: var(--text3);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">// Thoughtrons / Slide Library</div>
+  <h1>Pick a slide.</h1>
+  <input id="search" class="search" type="text" placeholder="Search 32 layouts…"/>
+</header>
+
+<div id="tabs" class="tabs"><!-- categories injected here --></div>
+
+<div id="library" class="library"><!-- grid injected here --></div>
+
+<div id="status" class="status">Ready.</div>
+
+<footer>
+  Inserts the selected slide after your current slide.<br>
+  Brand owner: Anirudh Srivastava ·
+  <a href="https://thoughtrons.in" target="_blank">thoughtrons.in</a>
+</footer>
+
+<script>
+// ============================================================
+// LAYOUTS — mirrors src/layouts.json (regenerated by build_slides.js).
+// We inline it here to avoid a fetch + CORS issue on some hosts.
+// To regenerate: copy from src/layouts.json after running build_slides.js.
+// ============================================================
+const LAYOUTS = [
+  {category:"Open",          name:"Cover",                       key:"cover"},
+  {category:"Open",          name:"Cover with hero",             key:"cover_hero"},
+  {category:"Open",          name:"Agenda",                      key:"agenda"},
+  {category:"Open",          name:"Section divider",             key:"section_divider"},
+  {category:"Open",          name:"Sub-section",                 key:"subsection"},
+  {category:"Tell",          name:"Big statement",               key:"big_statement"},
+  {category:"Tell",          name:"Two column (text + visual)",  key:"two_column"},
+  {category:"Tell",          name:"Three pillars",               key:"three_pillars"},
+  {category:"Tell",          name:"2x2 quadrant",                key:"quad_2x2"},
+  {category:"Tell",          name:"Image-led hero",              key:"image_hero"},
+  {category:"Tell",          name:"Quote",                       key:"quote"},
+  {category:"Show",          name:"Stats grid (4 KPIs)",         key:"stats_grid"},
+  {category:"Show",          name:"Single big number",           key:"single_big_number"},
+  {category:"Show",          name:"Comparison (X vs Y)",         key:"comparison"},
+  {category:"Show",          name:"Before / after",              key:"before_after"},
+  {category:"Show",          name:"Spec sheet",                  key:"spec_sheet"},
+  {category:"Show",          name:"Customer logos",              key:"customer_logos"},
+  {category:"Plan",          name:"Roadmap (quarters)",          key:"roadmap"},
+  {category:"Plan",          name:"Process — five steps",        key:"process_5"},
+  {category:"Plan",          name:"Phase gates",                 key:"phase_gates"},
+  {category:"Plan",          name:"Maturity model",              key:"maturity_model"},
+  {category:"Plan",          name:"System architecture",         key:"system_arch"},
+  {category:"People",        name:"Team grid (5)",               key:"team_5"},
+  {category:"People",        name:"Single bio",                  key:"single_bio"},
+  {category:"People",        name:"Stakeholder map",             key:"stakeholder_map"},
+  {category:"Manage",        name:"Project status (RAG)",        key:"project_status"},
+  {category:"Manage",        name:"Risks & mitigations",         key:"risks"},
+  {category:"Manage",        name:"Action items",                key:"action_items"},
+  {category:"Close",         name:"Q & A",                       key:"qna"},
+  {category:"Close",         name:"Next steps",                  key:"next_steps"},
+  {category:"Close",         name:"Contact",                     key:"contact"},
+  {category:"Close",         name:"Thank you",                   key:"closing"},
+  {category:"Classification",name:"UNCLASSIFIED banner",         key:"classify_unclassified"},
+  {category:"Classification",name:"INTERNAL banner",             key:"classify_internal"},
+  {category:"Classification",name:"RESTRICTED banner",           key:"classify_restricted"},
+  {category:"Classification",name:"CONFIDENTIAL banner",         key:"classify_confidential"},
+];
+const CATEGORIES = ["All", "Open", "Tell", "Show", "Plan", "People", "Manage", "Close", "Classification"];
+
+let currentTab = "All";
+let currentSearch = "";
+
+// ============================================================
+// RENDER
+// ============================================================
+function render() {
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = "";
+  CATEGORIES.forEach(cat => {
+    const b = document.createElement("button");
+    b.className = "tab" + (cat === currentTab ? " active" : "");
+    b.textContent = cat;
+    b.onclick = () => { currentTab = cat; render(); };
+    tabs.appendChild(b);
+  });
+
+  const filtered = LAYOUTS.filter(l => {
+    if (currentTab !== "All" && l.category !== currentTab) return false;
+    if (currentSearch && !l.name.toLowerCase().includes(currentSearch.toLowerCase())
+        && !l.category.toLowerCase().includes(currentSearch.toLowerCase())) return false;
+    return true;
+  });
+
+  const lib = document.getElementById("library");
+  lib.innerHTML = "";
+  if (filtered.length === 0) {
+    lib.innerHTML = '<div class="empty">No matches. Try a different category or search.</div>';
+    return;
+  }
+
+  // Group by category
+  const groups = {};
+  filtered.forEach(l => {
+    if (!groups[l.category]) groups[l.category] = [];
+    groups[l.category].push(l);
+  });
+  Object.keys(groups).forEach(cat => {
+    const sec = document.createElement("div");
+    sec.className = "category";
+    sec.innerHTML = '<div class="cat-title">' + cat + '</div><div class="grid"></div>';
+    const grid = sec.querySelector(".grid");
+    groups[cat].forEach(l => grid.appendChild(makeTile(l)));
+    lib.appendChild(sec);
+  });
+}
+
+function makeTile(layout) {
+  const t = document.createElement("div");
+  t.className = "tile";
+  t.title = "Insert " + layout.name;
+  t.innerHTML =
+    '<img class="tile-thumb" src="../assets/thumbs/' + layout.key + '.jpg" alt="' + escapeHtml(layout.name) + '"/>' +
+    '<div class="tile-name">' +
+      '<span>' + escapeHtml(layout.name) + '</span>' +
+      '<span class="insert-hint">+ INSERT</span>' +
+    '</div>';
+  t.onclick = () => insertFromTile(t, layout.key, layout.name);
+  return t;
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+
+// ============================================================
+// INSERT
+// ============================================================
+function insertFromTile(tileEl, key, name) {
+  setStatus("Inserting " + name + "…");
+  tileEl.classList.add("busy");
+  insertSlide(key)
+    .then(() => setStatus("Inserted: " + name, "ok"))
+    .catch(err => { console.error(err); setStatus("Failed: " + (err.message || err), "err"); })
+    .finally(() => tileEl.classList.remove("busy"));
+}
+
+function insertSlide(slideKey) {
+  return new Promise((resolve, reject) => {
+    const b64 = (window.ThoughtronsSlides || {})[slideKey];
+    if (!b64) return reject(new Error("Unknown slide: " + slideKey));
+    PowerPoint.run(ctx => {
+      ctx.presentation.insertSlidesFromBase64(b64, {
+        formatting: PowerPoint.InsertSlideFormatting.useDestinationTheme,
+      });
+      return ctx.sync().then(resolve);
+    }).catch(reject);
+  });
+}
+
+function setStatus(msg, kind) {
+  const s = document.getElementById("status");
+  s.textContent = msg;
+  s.className = "status" + (kind ? " " + kind : "");
+}
+
+// ============================================================
+// BOOT
+// ============================================================
+Office.onReady(() => {
+  document.getElementById("search").addEventListener("input", e => {
+    currentSearch = e.target.value;
+    render();
+  });
+  // Update placeholder count to actual layout count
+  document.getElementById("search").placeholder = "Search " + LAYOUTS.length + " layouts…";
+  render();
+  setStatus("Ready — pick a layout to insert.");
+});
+</script>
+</body>
+</html>

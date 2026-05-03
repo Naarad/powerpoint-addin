@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Thoughtrons Commands</title>
+  <!-- Office.js — required for any add-in code to talk to PowerPoint -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js" type="text/javascript"></script>
+  <!-- Slide payloads (base64-encoded .pptx fragments, one per ribbon button) -->
+  <script src="./slides.js" type="text/javascript"></script>
+  <!-- Ribbon button handlers — register on Office.onReady -->
+  <script src="./commands.js" type="text/javascript"></script>
+</head>
+<body>
+  <!--
+    This file is the Office "function file" — it never renders.
+    Office loads it in a hidden runtime to execute ribbon click handlers.
+    Do not add UI here. Taskpane UI lives in taskpane.html.
+  -->
+</body>
+</html>
